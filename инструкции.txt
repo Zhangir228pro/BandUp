@@ -1,0 +1,56 @@
+
+Mind² backend - проект для школьного обучения с ИИ
+
+Структура:
+- server.js - главный файл сервера
+- models/ - модели данных (School, User, Student, Assignment)
+- routes/ - роуты API (schools, admins, auth, students, assignments)
+- uploads/ - папка для загруженных аудио файлов
+
+Запуск:
+1. Создать файл .env с такими переменными:
+   MONGO_URI=твоя_ссылка_на_монго
+   PORT=5000
+   JWT_SECRET=секретный_ключ
+
+2. Установить зависимости:
+   npm install express mongoose dotenv cors bcrypt jsonwebtoken multer
+
+3. Запустить сервер:
+   npm start
+
+API основные маршруты:
+
+- POST /schools
+  Создать школу (тело запроса JSON с полем name)
+
+- POST /admins
+  Создать админа (name, email, password, school)
+
+- POST /login
+  Логин и получение JWT (email, password)
+
+- POST /students
+  Создать ученика (требуется JWT, роль admin)
+
+- GET /students?school_id=...
+  Получить список учеников (требуется JWT, роль admin)
+
+- POST /assignments/speech
+  Создать речевое задание с аудио (требуется JWT, роль admin)
+  Поля: title, description + аудио файл в form-data с ключом 'audio'
+
+- POST /assignments/sat
+  Создать SAT задание (требуется JWT, роль admin)
+  Поля: title, description, question
+
+- POST /assignments/check-sat
+  Проверить SAT задание (требуется JWT)
+  Поля: question, answer
+
+- GET /assignments/:id/feedback
+  Получить обратную связь по заданию (заглушка)
+
+---
+
+Тестируй в Postman, сохраняй коллекции для удобства.
